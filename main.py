@@ -13,11 +13,16 @@ LINE = (
 )
 
 
+def validate_line(line: str) -> str:
+    """One line only: 1-140 chars, no surrounding whitespace, no newline."""
+    assert 1 <= len(line) <= 140, f"line is {len(line)} chars"
+    assert line.strip() == line and "\n" not in line
+    return line
+
+
 def main() -> None:
-    assert 1 <= len(LINE) <= 140, f"line is {len(LINE)} chars"
-    assert LINE.strip() == LINE and "\n" not in LINE
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
+        f.write(validate_line(LINE))
 
 
 if __name__ == "__main__":
